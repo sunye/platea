@@ -1,0 +1,7 @@
+= Platea
+
+
+Platea is a  site generator designed for creating [revealJS](https://revealjs.com) presentations,
+from content composed in AsciiDoc® and processed with [Asciidoctor reveal.js](https://docs.asciidoctor.org/reveal.js-converter/latest/).
+
+
