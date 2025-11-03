@@ -5,8 +5,8 @@ if __FILE__==$0
         # regex for text between 2 colons : /(?<=:).+?(?=:)/ 
         variableName = line[/(?<=:).+?(?=:)/,0]
         # regex for text after colon plus space : /(?<=: ).+?$/ 
-        varaiableValue = line[/(?<=: ).+?$/,0]
-        ConfigVariables[variableName] = varaiableValue
+        variableValue = line[/(?<=: ).+?$/,0]
+        ConfigVariables[variableName] = variableValue
     end
     puts(ConfigVariables)
 end
