@@ -1,3 +1,6 @@
 class Permissions
-  enum status: [ read_only, read_write]
+  enum = Enumerator.new do |y|
+    y << 'read_only'
+    y << 'read_write'
+  end
 end
