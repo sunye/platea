@@ -11,14 +11,14 @@ rm output.zip
 =end
 
 def get_git_folder(dest_folder,id_project,path = "",gitlab_link)
-  system("rm -r #{dest_folder}")
-  system("mkdir #{dest_folder}")
+  system("powershell.exe","rm -r #{dest_folder}")
+  system("powershell.exe","mkdir #{dest_folder}")
   system 'curl --url "https://'+gitlab_link+'/api/v4/projects/'+id_project+'/repository/archive.zip?path='+path+'" --output '+dest_folder+'/output.zip'
-  system("unzip #{dest_folder}/output.zip -d #{dest_folder}")
-  system("rm #{dest_folder}/output.zip")
-  system("mv #{dest_folder}/*  #{dest_folder}/toRemove")
-  system("mv #{dest_folder}/toRemove/#{path}/* #{dest_folder}")
-  system("rm -r #{dest_folder}/toRemove")
+  system("powershell.exe","Expand-Archive -Path '#{dest_folder}/output.zip' -DestinationPath '#{dest_folder}'")
+  system("powershell.exe","rm #{dest_folder}/output.zip")
+  system("powershell.exe","mv #{dest_folder}/*  #{dest_folder}/toRemove")
+  system("powershell.exe","mv #{dest_folder}/toRemove/#{path}/* #{dest_folder}")
+  system("powershell.exe","rm -r #{dest_folder}/toRemove")
 
 end
 
