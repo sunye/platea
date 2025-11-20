@@ -1,0 +1,143 @@
+/* BEGIN: Styles alignés avec le thème PDF pour des fond colorés simples  */
+
+.red-background {
+  background-color: red;
+}
+
+.blue-background {
+  background-color: blue;
+}
+
+.green-background {
+  background-color: green;
+}
+
+.yellow-background {
+  background-color: yellow;
+}
+
+.purple-background {
+  background-color: purple;
+}
+
+.white {
+  color: white;
+}
+
+/* END */
+
+/* BEGIN: Numérotation automatique des parties / chapitres dans la barre de gauche */
+
+body {
+  counter-reset: part;
+  counter-reset: chapter;
+}
+
+nav.nav-menu > ul > li > ul > li > button + span {
+  padding-left: 15px;
+}
+
+nav.nav-menu > ul > li > ul > li > button + span::before {
+  content: counter(part, upper-roman) ".";
+  position: absolute;
+  left: 14px;
+  text-align: right;
+  width: 25px;
+  color: gray;
+}
+
+nav.nav-menu > ul > li > ul > li > a::before {
+  content: counter(part, upper-roman) ".";
+  position: absolute;
+  left: 0;
+  text-align: right;
+  width: 25px;
+  color: gray;
+}
+
+nav.nav-menu > ul > li > ul > li > ul {
+  padding-left: 15px;
+}
+
+nav.nav-menu > ul > li > ul > li li::before {
+  content: counter(chapter) ".";
+  position: absolute;
+  left: 28px;
+  text-align: right;
+  width: 25px;
+  color: gray;
+  counter-increment: chapter;
+}
+
+nav.nav-menu > ul > li > ul > li {
+  counter-reset: chapter;
+  counter-increment: part;
+}
+
+nav.nav-menu {
+  margin-left: 10px;
+}
+
+/* END */
+
+/* BEGIN: Style "todo" sur l'admonition NOTE */
+
+.admonitionblock.note.todo td.icon i.icon-note {
+  background-color: mediumvioletred;
+}
+
+.admonitionblock.note.todo td.icon i.icon-note::after {
+  content: 'TODO';
+}
+
+.admonitionblock.note.todo td.content {
+  border-left: thick solid mediumvioletred;
+}
+
+/* END */
+
+.smaller-code pre {
+  font-size: 0.75rem;
+}
+
+.navbar-item {
+  height: 100%;
+}
+
+.navbar-logo {
+  height: 100%;
+  padding: 8px;
+  position: absolute;
+}
+
+.navbar-logo + .navbar-title {
+  padding-left: 70px;
+}
+
+.right {
+  padding-left: 30px;
+}
+
+/*
+* What seems to work (while in a different way):
+* - "position: relative/sticky" + "transform" → if bigger image is too big, remains centered on the original image location, which is too to the left
+* - "position: absolute/fixed" without "transform"
+*/
+.zoom:hover {
+  background: white;
+  border: 1px solid;
+  padding: 10px;
+  box-shadow: 10px 10px 5px 0 rgba(0, 0, 0, 0.75);
+  z-index: 1000;
+  position: absolute;
+  /* transform: scale(2); */
+}
+
+.footer {
+  text-align: center;
+}
+
+table.center {
+  margin-left: auto;
+  margin-right: auto;
+}
