@@ -1,2 +1,1 @@
-
-puts "Welcome to Platea"
+require_relative 'lib/tasks'

@@ -22,6 +22,13 @@ class TaskManagerImpl
   end
 
   ##
+  # Verify the size of the task queue.
+  ##
+  def queueSize()
+    return @task_queue.size
+  end
+
+  ##
   # Runs all queued tasks sequentially in the order they were added.
   ##
   def run()

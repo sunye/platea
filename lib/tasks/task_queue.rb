@@ -34,4 +34,10 @@ class TaskQueue
   def empty?
     return @queue.empty?
   end
+
+  ##
+  # Returns the number of items in the queue.
+  def size
+    return @queue.size
+  end
 end
