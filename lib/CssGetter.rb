@@ -4,13 +4,6 @@ require 'httparty'
 =begin
 Command to Download Css files :
 output folder : ../ressource/css
-
-rm -r *
-curl --url "https://gitlab.univ-nantes.fr/api/v4/projects/21319/repository/archive.zip?path=src/css" --output output.zip
-unzip output.zip
-mv antora-custom-nu-theme-master-5d180c9d976cf96030d8cad97e9d2bd2aba085f4-src-css/src/css/ .
-rm -r antora-custom-nu-theme-master-5d180c9d976cf96030d8cad97e9d2bd2aba085f4-src-css/
-rm output.zip
 =end
 #
 # #TODO : le faire directement en ruby car il y a des outil de pas installer
@@ -52,8 +45,4 @@ def get_git_folder(dest_folder,id_project,path = "",gitlab_link)
   end
 
 end
-
-#get_git_folder("ressource/css","21319","src/css","gitlab.univ-nantes.fr")
-#get_git_folder2("ressource/css","21319","src/css","gitlab.univ-nantes.fr")
-#system("unzip ressource/css/output.zip")
 get_git_folder("ressource","21319","src/css","gitlab.univ-nantes.fr")
