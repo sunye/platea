@@ -1,0 +1,51 @@
+commonsConfig:
+  - revealjs_center=false
+  - revealjs_display=flex
+  - revealjs_transition=none
+  - revealjs_slideNumber=c/t
+  - revealjs_theme=black
+  - revealjs_customtheme=css/stereopticon.css
+  - revealjs_width=1880
+  - revealjs_height=1080
+    revealjs_history=true
+  - revealjs_margin=0
+  - revealjs_progress=true
+  - customcss=css/custom.css
+  - source-highlighter=rouge
+  - rouge-css=style
+  - sectids!
+  - revealjs_plugins=static/js/revealjs-plugins.js
+  - imagesdir=images
+  - includedir=includes
+  - docinfo=shared
+  - docinfodir=../html
+  - icons=font
+  - plantuml-config={ includedir }/plantuml.config
+  - plantuml-includedir=../../diagram/plantuml/
+  - plantumldir=../../diagram/plantuml
+  - diagramdir=../../diagram
+  - javasources=../../../main/java
+  - slides
+  - kroki-fetch-diagram=true
+  - kroki-server-url=http://kroki:8000
+  - kroki-plantuml-include=../../../resources/defaults/plantuml/puml-theme-sober.puml
+  - kroki-plantuml-include-paths=../../../resources/defaults/plantuml/
+  - kroki-default-format=svg
+  - plantuml-includedir=../../../resources/defaults/plantuml/
+  - plantuml-preprocess=true
+  - plantuml-config=../../../resources/defaults/plantuml/puml-theme-sober.puml
+  - diagram-format=svg
+  - Author=Gerson Sunyé
+  - Email=gerson.sunye@univ-nantes.fr
+  - Date=December 2023
+  - Revision=1.0
+commandArgs:
+  - r asciidoctor-diagram
+  - r asciidoctor-kroki
+  - v
+  - o /output
+customCSS:
+  repo: gitlab.univ-nantes.fr
+  id: 21319
+  path: src/css
+  dest_folder: ressource
