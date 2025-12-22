@@ -27,7 +27,7 @@ class ConfigParserTask
       argument_line += " -a #{key}"
     end
     file['commandArgs'].each do |key|
-      argument_line += " #{key}"
+      argument_line += " -#{key}"
     end
     return argument_line
   end
