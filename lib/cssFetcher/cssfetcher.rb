@@ -40,5 +40,4 @@ class Cssfetcher
     # exemple : get_git_folder("ressource","21319","src/css","gitlab.univ-nantes.fr")
     get_git_folder(args[0],args[1],args[2],args[3])
   end
-
 end
