@@ -35,10 +35,10 @@ commonsConfig:
   - plantuml-preprocess=true
   - plantuml-config=../../../resources/defaults/plantuml/puml-theme-sober.puml
   - diagram-format=svg
-  - Author=Gerson Sunyé
-  - Email=gerson.sunye@univ-nantes.fr
-  - Date=December 2023
-  - Revision=1.0
+  - Author="Gerson Sunyé"
+  - Email="gerson.sunye@univ-nantes.fr"
+  - Date="December 2023"
+  - Revision="1.0"
 commandArgs:
   - r asciidoctor-diagram
   - r asciidoctor-kroki
