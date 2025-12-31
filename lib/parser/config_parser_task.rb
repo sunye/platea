@@ -13,7 +13,8 @@ class ConfigParserTask
       puts "please provide the config filepath  as an argument"
       return -1
     end
-    argument_line = ""
+    #argument_line = ""
+    argument_line = Array.new
     # makes sure that the path provided is correct
     begin
       file = YAML.load_file(args.first)
@@ -26,10 +27,13 @@ class ConfigParserTask
     end
     # parses the content of the config file into a string of arguments
     file['commonsConfig'].each do |key|
-      argument_line += " -a #{key}"
+      #argument_line += " -a #{key}"
+      argument_line.push("-a")
+      argument_line.push(key)
     end
     file['commandArgs'].each do |key|
-      argument_line += " -#{key}"
+      #argument_line += " -#{key}"
+      argument_line.push("-#{key}")
     end
     %% return argument_line %
 
