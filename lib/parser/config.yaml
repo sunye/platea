@@ -39,11 +39,13 @@ commonsConfig:
   - Email="gerson.sunye@univ-nantes.fr"
   - Date="December 2023"
   - Revision="1.0"
+
+requires:
+  - asciidoctor-kroki
+  - asciidoctor-diagram
 commandArgs:
-  - r asciidoctor-diagram
-  - r asciidoctor-kroki
-  - v
-  - o /output
+  - -v
+projectFolder : ../../../slides/src/slides/asciidoc
 customCSS:
   repo: gitlab.univ-nantes.fr
   id: 21319
