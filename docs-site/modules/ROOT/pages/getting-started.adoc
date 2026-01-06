@@ -1,1 +1,170 @@
 = Getting Started
+
+:navtitle: Getting Started
+:description: A guide to getting started with Platea, including installation and basic usage instructions
+
+:toc: left
+:sectnums:
+
+== Introduction
+
+Platea is relatively easy to set up and get up and running, but it requires a few steps to get started. This guide will walk you through the process of installing Platea, creating your first presentation, and generating it.
+
+== Prerequisites
+
+Before you begin, ensure you have the following prerequisites installed on your system:
+
+* A clean installation of https://www.ruby-lang.org/en/[Ruby]. Version 3.2 or higher is recommended as this is the version Platea is developed with.
+* https://bundler.io/[Bundler], a ruby gem management tool. It is used to manage and install Platea's dependencies. 
+
+== Installation
+
+* Platea can be cloned from its https://gitlab.univ-nantes.fr/platea/platea[GitLab repository] using the following command:
+
+```bash
+git clone https://gitlab.univ-nantes.fr/platea/platea.git
+```
+
+* Once cloned, navigate to the Platea directory and install its dependencies using Bundler:
+
+```bash
+bundle install
+```
+
+[NOTE]
+====
+This command will install all the required gems specified in the `Gemfile` located at the root of the Platea project. If you already have the gems for Asciidoctor and Asciidoctor-Revealjs installed, this is not strictly necessary, but it is recommended to ensure compatibility.
+
+This command needs to be run everytime you add new dependencies to the `Gemfile`.
+====
+
+== Creating Your First Presentation
+
+=== Folder Structure
+
+The folder structure for your presentation is left up to you, but a common file structure is as follows:
+
+```
+my-presentation/
+├── modules/
+│   └── ROOT/
+│       └── slides/
+│           └── main-page.adoc
+|           └── another-page.adoc
+|       └── partials/
+|           └── partial1.adoc
+|           └── partial2.adoc
+|       └── images/
+|           └── image1.png
+|       └── diagrams/
+|           └── diagram1.puml
+|       └── code/
+|           └── java/
+|               └── Example.java
+|       └── nav.adoc
+└── config.yaml
+```
+
+* The `modules/ROOT/slides/` directory contains the main content of your presentation, written in AsciiDoc format.
+* The `modules/ROOT/partials/` directory contains partial AsciiDoc files that can be included in your main slides.
+* The `modules/ROOT/images/` directory contains any images used in your presentation.
+* The `modules/ROOT/diagrams/` directory contains any diagram files used in your presentation. (They might need to be compiled using additional dependencies)
+* The `modules/ROOT/code/` directory contains any code snippets
+* The `modules/ROOT/nav.adoc` file contains the navigation structure of your presentation, it is also the file referenced by default in the configuration file to generate the presentation (i.e. it includes the different slides pages).
+* The `config.yml` file is the configuration file for Platea, where you can define global settings for your presentation.
+
+=== Writting Content
+
+You can write your presentation content using AsciiDoc syntax. Platea does not impose any specific writing structure as it leverages Asciidoctor and Asciidoctor-Revealjs for content rendering. All syntax and features provided by those tools are available for use in your presentation.
+
+To learn about the AsciiDoc syntax, you can refer to the official https://docs.asciidoctor.org/asciidoc/latest/[AsciiDoc Syntax Quick Reference].
+
+To learn about the features provided by Asciidoctor-Revealjs and how to use them witht he AsciiDoc syntax, you can refer to the official https://docs.asciidoctor.org/reveal.js-converter/latest/converter/features/[Asciidoctor-Revealjs Writing Guide].
+
+[TIP]
+.AsciiDoc Attributes
+====
+If you use the same AsciiDoc attributes across multiple slides, we recommend you to define them in the configuration file to avoid repetition. This is what the configuration file is for, and it automates the inclusion of those attributes in your slides during the generation process.
+====
+
+=== Using the Configuration File
+
+The configuration file (`config.yaml` by default) allows you to define global settings for your presentation, as well as additionnal dependencies and custom stylesheets to fetch during the generation process. It can also be used to trigger specific behavior from Asciidoctor by passing it specific command-line arguments.
+
+Here is an example of a simple configuration file:
+
+.Configuration File Example
+====
+```yaml
+commonsConfig:
+  - revealjs_center=false
+  - revealjs_display=flex
+  - revealjs_transition=none
+  - revealjs_slideNumber=c/t
+  - revealjs_theme=black
+  - revealjs_customtheme=css/stereopticon.css
+  - revealjs_width=1880
+  - revealjs_height=1080
+  - revealjs_history=true
+  - revealjs_margin=0
+  - revealjs_progress=true
+  - customcss=css/custom.css
+  - source-highlighter=rouge
+  - rouge-css=style
+  - sectids!
+  - revealjs_plugins=static/js/revealjs-plugins.js
+  - imagesdir=modules/ROOT/images
+  - includedir=modules/ROOT/partials
+  - docinfo=shared
+  - docinfodir=../html
+  - icons=font
+  - plantuml-config={ includedir }/plantuml.config
+  - plantuml-includedir=modules/ROOT/diagrams/plantuml/
+  - plantumldir=modules/ROOT/diagrams/plantuml
+  - diagramdir=modules/ROOT/diagrams
+  - javasources=modules/ROOT/code/java
+  - slides
+  - kroki-fetch-diagram=true
+  - kroki-server-url=http://kroki:8000
+  - kroki-plantuml-include=modules/ROOT/diagrams/plantuml/puml-theme-sober.puml
+  - kroki-plantuml-include-paths=modules/ROOT/diagrams/plantuml/
+  - kroki-default-format=svg
+  - plantuml-includedir=modules/ROOT/diagrams/plantuml/
+  - plantuml-preprocess=true
+  - plantuml-config=modules/ROOT/diagrams/plantuml/puml-theme-sober.puml
+  - diagram-format=svg
+  - Author="Your Name"
+  - Email="your.email@example.com"
+  - Date="December 2023"
+  - Revision="1.0"
+requires:
+  - asciidoctor-kroki
+  - asciidoctor-diagram
+commandArgs:
+  - -v
+projectFolder : ./modules/ROOT/nav.adoc
+customCSS:
+  repo: gitlab.univ-nantes.fr
+  id: 21319
+  path: src/css
+  dest_folder: ressources/css
+```
+====
+
+This configuration file sets various Asciidoctor attributes, specifies required additional dependencies, and defines the project folder containing the slides. It also specifies where to fetch a custom CSS stylesheet from a gitlab repository.
+
+You can learn more about how to use the configuration file and all its options in the guide to xref:configuration.adoc[Using Platea's Configuration file]
+
+== Generating the Presentation
+
+Once you have written your content and set up your configuration file, you can generate your presentation using Platea's command-line interface. To do so navigate to the root of Platea and run the following command:
+
+```bash
+ruby platea.rb /absolute/path/to/your/presentation/folder/config.yaml
+```
+
+This command will start Platea, which will read your configuration file, process your AsciiDoc files, and generate the presentation as HTML files ready to include RevealJs. Platea will then fetch the latest version of RevealJs and copy it to the output folder along with your generated HTML files. Finally, it will fetch and apply any custom stylesheets specified in the configuration file.
+
+== Next Steps
+
+Now that you have seen how to write and generate a presentation with Platea, you can explore more advanced features such as writing custom tasks to xref:extension.adoc[Extend Platea's functionnalities].

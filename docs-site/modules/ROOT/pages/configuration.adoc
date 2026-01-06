@@ -1,1 +1,128 @@
 = Using Platea's Configuration file
+
+:navtitle: Configuration
+:description: A guide to using Platea's configuration file to customize your presentations
+
+== Overview
+
+In each of your presentation projects, you can create a configuration file at its root. This file, written in the YAML format, allows you to set various global options for your presentation, such as Asciidoctor attributes, additional dependencies to use, and more.
+
+Yaml is a human-friendly data serialization standard that is commonly used for configuration files. It is easy to read and write, making it a prime candidate for extensive configuration files.
+
+In general, a configuration file looks like this:
+
+```yaml
+commonsConfig:
+    - attribute=value
+    - anotherAttribute=anotherValue
+    - ...
+requires:
+    - additional-dependency-1
+    - additional-dependency-2
+    - ...
+commandArgs:
+    - arg1
+    - arg2
+    - ...
+projectFolder : /relative/path/to/your/presentation/folder/nav.adoc
+customCSS:
+    repo: gitlab.example.com
+    id: <repository-id>
+    path: path/to/stylesheets
+    dest_folder: ressource
+```
+
+We will go through the different sections of a configuration file and explain their purpose.
+
+== Configuration Categories
+
+=== Commons Config
+
+The `commonsConfig` section allows you to set global Asciidoctor and Asciidoctor-Revealjs attributes that will be applied to all .adoc files in your presentation project.
+
+This removes the need to set those attributes manually in each of the files, or the need to make a general attributes file that you would then have to include in each of your .adoc files.
+
+The syntax for setting the attributes is the same as when setting them in an AsciiDoc file, with the exception that you do not need to use colons (`:`) to denote attributes without values.
+
+.Example
+====
+
+In every AsciiDoc file, you would set the theme attribute like this:
+```
+:revealjs_theme: sky
+```
+
+In the configuration file, you can simply set it like this:
+```yaml
+commonsConfig:
+    - revealjs_theme=sky
+```
+====
+
+This works for all attributes supported by Asciidoctor and Asciidoctor-Revealjs. To learn more about the available attributes, you can refer to the official documentation of both projects:
+
+* https://docs.asciidoctor.org/asciidoc/latest/[Asciidoctor Documentation]
+* https://docs.asciidoctor.org/reveal.js-converter/latest/converter/features/[Asciidoctor-Revealjs Documentation]
+
+=== Requires 
+
+The `requires` section allows you to specify additional Ruby dependencies (gems) that Platea should install and use when generating your presentation.
+
+To make them work with Platea, those dependencies need to either be installed globally on your system, or to be added to the `Gemfile` located at the root of Platea.
+
+To add a dependency to run with Platea, you need to add its name to the `requires` section of the configuration file.
+
+.Example
+====
+In order to use the `asciidoctor-diagram` gem to generate diagrams in your presentation, you would add the following line to the `requires` section of your configuration file:
+```yaml
+requires:
+    - asciidoctor-diagram
+```
+
+And if the dependency is not installed globally, you would also need to add it to the `Gemfile` located at the root of Platea. Refer to the xref:extension.adoc#short-note-on-additional-dependencies[Extension Documentation] for more details on how to do so.
+====
+
+=== Command Args
+
+This section allows you to specify additional command-line arguments that will be passed to Asciidoctor when generating your presentation.
+
+.Example
+====
+If you want to enable the `safe` mode when generating your presentation, you would add the following line to the `commandArgs` section of your configuration file:
+```yaml
+commandArgs:
+    - --safe
+```
+====
+
+=== Project Folder
+
+The `projectFolder` section allows you to specify the absolute path to the folder containing your presentation's AsciiDoc files. In general we recommend to set this path to a folder containing a navigation file (nav.adoc) that will serve as the entry point to your presentation. This file should contain links to all the other AsciiDoc files in your presentation.
+
+.Example
+====
+If your presentation file is located in the folder `/modules/ROOT/nav.adoc`, you would set the `projectFolder` section like this:
+```yaml
+projectFolder : /modules/ROOT/nav.adoc
+```
+====
+
+=== Custom CSS
+
+The `customCSS` section allows you to specify a Git repository containing custom CSS stylesheets that you want to include in your presentation. This is useful if you want to apply a specific style to your presentation that is not provided by default by Asciidoctor-Revealjs.
+
+.Example
+====
+If you have a Git repository hosted on GitLab at `gitlab.example.com` with the ID `<repository-id>`, and the stylesheets are located in the folder `path/to/stylesheets`, you would set the `customCSS` section like this:
+```yaml
+customCSS:
+    repo: gitlab.example.com
+    id: <repository-id>
+    path: path/to/stylesheets
+    dest_folder: ressource
+```
+The `dest_folder` field specifies the destination folder within your presentation where the stylesheets will be copied to. In this example, they will be copied to the `ressource` folder.
+
+To get the ID of a gitlab repository, follow the steps https://docs.gitlab.com/user/project/working_with_projects/#find-the-project-id[Here].
+====
