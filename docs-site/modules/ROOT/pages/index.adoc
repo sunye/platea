@@ -1,0 +1,3 @@
+= Platea Documentation
+:navtitle: Introduction
+:description: A description of Platea, what it does, and why it works that way

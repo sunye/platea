@@ -9,3 +9,5 @@
 /pkg/
 /rdoc/
 /vendor/
+/docs-site/node_modules/
+/docs-site/build/
