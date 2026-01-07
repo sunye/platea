@@ -1,6 +1,38 @@
 == 1. Introduction
 == 1.1. Contexte
 === 1.1.1. Asciidoctor
+- Convertis Asciidoc en HTML
+- open-source
+- écrit en Ruby
+- vaste écosystème
+
 === 1.1.2. AsciidoctorRevealjs
+* Convertis HTML en présentation RevealJS
+* RevealJS
+** présentations interactives
+** framework HTML
+** open-source
+** compatibilité accrue
+
 == 1.2. Problèmes
+.Processus long et redondant composé de :
+- un commons.adoc
+- les diapositives au format Asciidoc
+- un Makefile
+- le css
+
+=== 1.2.1 Objectif
+- automatiser
+- rendre plus flexible
+
 == 1.3. Contributions
+.Platea
+* écrit en Ruby
+* traitement successif
+** Asciidoctor
+** AsciidoctorRevealJS
+** RevealJS
+* génère une présentation RevealJS à partir d'Asciidocs
+* fichier de configuration YAML
+* choix de la version RevealJS
+* choix du CSS
