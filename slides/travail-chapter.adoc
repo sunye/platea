@@ -1,0 +1,5 @@
+== 2. Travail effectué
+
+include::travail-part1.adoc[]
+
+include::travail-part2.adoc[]

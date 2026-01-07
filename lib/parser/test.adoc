@@ -1,3 +1,0 @@
-== Generate Me
-
-Transform me into html
