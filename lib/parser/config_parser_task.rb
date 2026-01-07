@@ -62,11 +62,12 @@ class ConfigParserTask
       invoker = Asciidoctor::Cli::Invoker.new options
       GC.start
       invoker.invoke!
+      FileUtils.move(Dir["#{args[1]}/**/*.html"], "ressource")
       exit invoker.code
     end
   end
 end
 
 #task testing
-test_task = ConfigParserTask.new
-puts test_task.execute(['lib/parser/test.yaml'])
+#test_task = ConfigParserTask.new
+#puts test_task.execute(['lib/parser/test.yaml'])
