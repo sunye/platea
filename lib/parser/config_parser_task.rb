@@ -69,4 +69,4 @@ end
 
 #task testing
 test_task = ConfigParserTask.new
-puts test_task.execute(['./lib/parser/test.yaml'])
+puts test_task.execute(['lib/parser/test.yaml'])

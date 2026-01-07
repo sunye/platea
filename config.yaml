@@ -46,7 +46,7 @@ requires:
   - asciidoctor-diagram
 commandArgs:
   - -v
-projectFolder : ../slides-master/src/slides/asciidoc
+projectFolder : srcAddoc
 customCSS:
   repo: gitlab.univ-nantes.fr
   id: 21319

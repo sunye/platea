@@ -16,6 +16,19 @@ class RevealJsFetcher
     puts("try to clone #{git_url} version #{version}")
     g = Git.clone(URI(git_url),Pathname('reveal.js'),:path => Pathname(cach_dir), branch: version,:depth => 1)
 
+    puts("copy of folder in #{ressource_target}/reveal.js")
+    FileUtils.mkdir_p(ressource_target+"/reveal.js")
+
+    folder_out_cache.each { |folder|
+      FileUtils.mkdir_p(ressource_target+"/reveal.js/#{folder}")
+      puts("copy of "+folder+" ...")
+      source_dir = File.join(cach_dir + "/reveal.js", folder)
+      dest_dir = File.join(ressource_target,"reveal.js/#{folder}")
+      FileUtils.cp_r(Dir.glob("#{source_dir}/."), dest_dir)
+
+    }
+
+
   rescue Git::FailedError
     puts("the repo si already exists.")
     puts("downloading update...")
@@ -25,12 +38,12 @@ class RevealJsFetcher
     end
 
     puts("copy of folder in #{ressource_target}/reveal.js")
-    FileUtils.mkdir_p(ressource_target+"/reveal.js")
 
     folder_out_cache.each { |folder|
+      FileUtils.mkdir_p(ressource_target+"/reveal.js/#{folder}")
       puts("copy of "+folder+" ...")
       source_dir = File.join(cach_dir + "/reveal.js", folder)
-      dest_dir = File.join(ressource_target, 'reveal.js')
+      dest_dir = File.join(ressource_target,"reveal.js/#{folder}")
       FileUtils.cp_r(Dir.glob("#{source_dir}/."), dest_dir)
 
     }
@@ -66,7 +79,7 @@ class RevealJsFetcher
 end
 
 
-# reveal = RevealJsFetcher.new
-# reveal.execute(["ressource"])
+reveal = RevealJsFetcher.new
+#reveal.execute(["build/site"])
 # reveal.execute(["ressource","4.5.0"])
 # reveal.execute(["ressource","4.5.0",["plugin","dist"]])

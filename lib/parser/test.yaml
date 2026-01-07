@@ -42,7 +42,7 @@ commonsConfig:
 requires:
   - asciidoctor-kroki
   - asciidoctor-diagram
-projectFolder : lib/parser
+projectFolder : srcAddoc
 
 commandArgs:
   - -v
