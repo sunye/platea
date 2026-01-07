@@ -9,3 +9,5 @@
 /pkg/
 /rdoc/
 /vendor/
+/build/
+/srcAddoc/
