@@ -1,0 +1,59 @@
+[.columns.is-vcentered]
+== 2.1. Mise en place du projet — Architecture et raisonnement
+
+[.column.is-half]
+image::ruby.svg[align=center,width=400px,pdfwidth=200]
+
+[.column.is-half]
+image::uml.png[align=center,width=600px,pdfwidth=200]
+
+=== 2.1.1. Choix des technologies
+
+* Langage de programmation : **Ruby**
+** Simple d'utilisation
+** Bibliothèque très importante
+** Facilite l'intégration avec **Asciidoctor** et **Asciidoctor-Reveal.js**
+** Gestion simple des dépendances avec **Gemfile** et **Bundler**
+
+=== 2.1.2. Architecture générale du projet
+
+* Séparation en 4 modules
+** Module **app** : Application finale
+** Module **tasks** : Gestion des tâches
+** Module **parser** : Configuration et appels Asciidoctor
+** Module **fetcher** : Récupération des ressources distantes
+
+== 2.2. Moteur de tâches
+
+* Besoin d'automatiser certaines **actions répétitives**
+* **Actions non dépendantes** les unes des autres
+* Implémentation des actions sous forme de **tâches simples**.
+
+[.columns.is-vcentered]
+=== 2.2.1. Anatomie d'une tâche
+
+[.column]
+--
+* Une classe par tâche
+* Une méthode obligatoire : **`run`**
+* Possibilités de passer des arguments à la tâche
+--
+
+.Tâche minimale
+[.column]
+```ruby
+class MyTask
+    include TaskInterface
+    def run(args = [])
+        # Code de la tâche
+    end
+end
+```
+=== 2.2.2. Gestion des tâches
+
+* Création d'un **gestionnaire de tâches**
+** Enregistre les tâches disponibles
+** Lance leur exécution **une par une**
+
+* Chaque partie du projet est représentée par une tâche
+* **Extensions possibles** avec des nouvelles tâches

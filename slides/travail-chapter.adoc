@@ -1,4 +1,9 @@
-== 2. Travail effectué
+== 2. Travail effectué - Objectifs
+
+* Automatiser trois tâches principales :
+** Génération de présentations via **Asciidoctor-Reveal.js**
+** Récupération de **RevealJs** et manipulation des ressources
+** Récupération des **ressources distantes** (images, css, ...)
 
 include::travail-part1.adoc[]
 
