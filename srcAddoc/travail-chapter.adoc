@@ -1,6 +1,7 @@
 == 2. Travail effectué - Objectifs
 
-* Automatiser trois tâches principales :
+* Automatiser quatre tâches principales :
+** Lecture d'un fichier de configuration pour **paramétrer** Asciidoctor-Reveal.js
 ** Génération de présentations via **Asciidoctor-Reveal.js**
 ** Récupération de **RevealJs** et manipulation des ressources
 ** Récupération des **ressources distantes** (images, css, ...)
