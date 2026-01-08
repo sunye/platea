@@ -1,0 +1,19 @@
+[.columns.is-vcentered]
+== 1.1 Motivation
+
+[.column]
+.Objectif
+* Faciliter le processus de création des supports de cours
+* guarder un historique des versions
+* open source
+* interactif
+* simple d'utilisation
+
+[.column]
+.alternatives
+* powerpoint / google slides
+** logiciels propriétaires
+** très difficile de guarder un historique des versions
+* LateX + Beamer
+** difficile d'utilisation
+** présentations statiques
