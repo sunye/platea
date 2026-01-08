@@ -7,7 +7,7 @@ commonsConfig:
   - revealjs_customtheme=css/stereopticon.css
   - revealjs_width=1880
   - revealjs_height=1080
-    revealjs_history=true
+  - revealjs_history=true
   - revealjs_margin=0
   - revealjs_progress=true
   - customcss=css/custom.css
@@ -35,14 +35,14 @@ commonsConfig:
   - plantuml-preprocess=true
   - plantuml-config=../../../resources/defaults/plantuml/puml-theme-sober.puml
   - diagram-format=svg
-  - Author="Gerson Sunyé"
+  - Author=Gerson Sunyé
   - Email="gerson.sunye@univ-nantes.fr"
   - Date="December 2023"
   - Revision="1.0"
 requires:
   - asciidoctor-kroki
   - asciidoctor-diagram
-projectFolder : ../parser
+projectFolder : srcAddoc
 
 commandArgs:
   - -v

@@ -41,3 +41,6 @@ class Cssfetcher
     get_git_folder(args[0],args[1],args[2],args[3])
   end
 end
+
+# css = Cssfetcher.new
+# css.execute(["build/","21319","src/css","gitlab.univ-nantes.fr"])
