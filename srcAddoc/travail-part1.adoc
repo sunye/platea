@@ -1,3 +1,10 @@
+== 2.0. Objectifs
+* Quatre tâches principales
+** Fichier de configuration pour paramétrer Asciidoctor-Reveal.js
+** Génération de présentations via Asciidoctor-Reveal.js
+** Récupération de RevealJs et manipulation des ressources
+** Récupération des ressources distantes (images, css, ...)
+
 [.columns.is-vcentered]
 == 2.1. Mise en place du projet — Architecture et raisonnement
 
