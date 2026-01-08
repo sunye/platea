@@ -1,0 +1,27 @@
+[.impact]
+== 3. Conclusion
+
+=== 3.1. Résultats fournis
+* Logiciel fonctionnel
+* Déclaration via un fichier de config
+* Automatisation de la génération des slides
+* Automatisation de la gestion des ressources
+* Architecture modulaire
+
+=== 3.2 Extentions possibles
+* Système de tache
+** Etendre les fonctionnalités du programme
+** Garde la modularité de l'architecture
+** Exemple : compilation en pdf
+
+=== 3.3 Améliorations
+* Améliorer l'architecture 
+** Organisation du code
+** Clarté du code
+
+=== 3.4 Evolutions
+* Récupération de nouveau types de ressources
+** Récupération d'images
+* Transformer platea sous forme de bibliothèque
+** installable avec bundler
+** simplifie l'utilisation de platea
