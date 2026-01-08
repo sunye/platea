@@ -1,0 +1,63 @@
+[.impact]
+== 2.3 Intégration avec les dépendances
+
+== 2.3.1 API Asciidoctor
+- Suppression du fichier `commons.adoc`
+- Plus besoin de la ligne de commande
+- Classe *Option* : permet de fournir les options *Asciidoctor* directement via son API
+
+*Contrainte* : utiliser uniquement l’API *Ruby* afin d’assurer la compatibilité sur les différents *OS*.
+
+== 2.3.2 Fichier de configuration : _config.yaml_
+- Fichier d’entrée de *Platea*
+- Contient l’ensemble des informations nécessaires au bon fonctionnement du logiciel
+- Fournit les arguments de *Reveal.js*
+- Contient les informations auparavant présentes dans le fichier `_common.adoc`
+
+== 2.3.3 Récupération du fichier de configuration et utilisation de l’API
+- Le fichier de configuration est parsé et transformé en tableau d’arguments pour *Asciidoctor*
+- La classe *Option*, à partir des arguments fournis dans le tableau, compile les slides
+- L’ensemble des fichiers `.adoc` présents dans le dossier d’entrée sont transformés en HTML, prêts à être intégrés dans les slides
+
+== Résumé des étapes de compilation
+. Remplir le fichier de configuration avec les arguments souhaités
+. Parser le fichier de configuration et le transformer en liste d’arguments
+. Appeler *Asciidoctor* avec la liste d’arguments
+
+[.impact]
+== 2.4 Récupération des ressources distantes
+
+== 2.4.1 Besoins du logiciel
+. CSS : feuilles de style nécessaires à l’application du thème aux slides
+. Reveal.js : dépôt *Reveal.js* afin d’utiliser *Asciidoctor Reveal.js* pour la génération des slides
+
+*Contrainte* : utiliser uniquement l’API *Ruby* afin d’assurer la compatibilité sur les différents *OS*.
+
+== 2.4.2 Récupération du CSS
+*But* : récupérer un dossier CSS depuis un dépôt GitLab.
+
+*Solution* :
+- Utilisation de l’API GitLab afin de télécharger le dossier souhaité
+- Utilisation des bibliothèques de gestion de fichiers et de dossiers pour manipuler le dossier téléchargé
+
+Cette fonctionnalité permet à la fois de récupérer le CSS, mais peut également être utilisée avec d’autres projets *GitLab* si nécessaire.
+
+*Résumé de la fonctionnalité* : permet de récupérer un dossier depuis un projet *GitLab* à partir de son identifiant et du chemin du dossier souhaité.
+
+== 2.4.3 Récupération de Reveal.js
+[.right]
+image::reveal-og-card-1200-630.png[width=400px,pdfwidth=200]
+
+*But* : récupérer *Reveal.js*
+
+*Solution* :
+
+. Clonage du dépôt
+. Récupération des dossiers nécessaires (ici `dist` et `plugin`)
+
+== Clonage de Reveal.js
+Pour cloner *Reveal.js*, nous utilisons la bibliothèque Git de Ruby. Celle-ci permet d’exécuter les fonctionnalités de Git directement via une API Ruby.
+
+Si *Reveal.js* est déjà cloné, seules les mises à jour sont récupérées, puis les dossiers `dist` et `plugin` sont mis à jour.
+
+La manipulation des dossiers et des fichiers est réalisée à l’aide des bibliothèques de gestion de fichiers et de dossiers fournies par l’API Ruby.

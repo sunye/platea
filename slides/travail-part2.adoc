@@ -1,2 +1,0 @@
-== 2.3. Intégration avec les dépendances
-== 2.4. Récupération des ressources distantes
