@@ -1,1 +1,7 @@
-== Lectures
+= Platea
+
+include::intro-chapter.adoc[]
+
+include::travail-chapter.adoc[]
+
+include::conclusion-chapter.adoc[]

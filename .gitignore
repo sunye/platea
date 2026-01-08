@@ -9,12 +9,8 @@
 /pkg/
 /rdoc/
 /vendor/
-/docs-site/node_modules/
-/docs-site/build/
-/build/
+**/node_modules/
 /srcAddoc/
-
-
 **/build/
 **/public/
 .gitlab-ci-local/

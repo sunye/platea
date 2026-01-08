@@ -42,5 +42,5 @@ class Cssfetcher
   end
 end
 
-# css = Cssfetcher.new
-# css.execute(["build/","21319","src/css","gitlab.univ-nantes.fr"])
+css = Cssfetcher.new
+css.execute(["build/","21319","src/css","gitlab.univ-nantes.fr"])

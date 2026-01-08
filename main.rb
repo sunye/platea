@@ -16,5 +16,5 @@ if (test3 != nil)
   FileUtils.copy_entry(test3, "ressource")
 end
 test_task = ConfigParserTask.new
-puts test_task.execute([test1, test3])
+puts test_task.execute([test1])
 
