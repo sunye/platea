@@ -46,7 +46,7 @@ Cette fonctionnalité permet à la fois de récupérer le CSS, mais peut égalem
 
 === 2.4.3 Récupération de Reveal.js
 [.right]
-image::reveal-og-card-1200-630.png[width=400px,pdfwidth=200]
+image::reveal-og-card-1200-630.png[width=900px,pdfwidth=900]
 
 *But* : récupérer *Reveal.js*
 
