@@ -4,8 +4,10 @@ pages:
   stage: deploy
   interruptible: true
   script:
-  - cd docs-site
-  - antora --redirect-facility=gitlab --to-dir=../public antora-playbook.yml
+   - apk add --no-cache rsync 
+   - cd docs-site && antora --redirect-facility=gitlab antora-playbook.yml && cd ..
+   - mkdir -p public
+   - rsync -r docs-site/build/site/ public
   artifacts:
     paths:
     - public

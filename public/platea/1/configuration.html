@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Using Platea&#8217;s Configuration file :: Platea Documentation</title>
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../_/css/site.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">Platea Documentation</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="platea" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="index.html">Platea</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="getting-started.html">Getting Started</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="configuration.html">Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="extension.html">Extending Platea</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Platea</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="index.html">Platea</a></div>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">Platea</a></li>
+    <li><a href="configuration.html">Configuration</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Using Platea&#8217;s Configuration file</h1>
+<div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_overview">1. Overview</a></li>
+<li><a href="#_configuration_categories">2. Configuration Categories</a>
+<ul class="sectlevel2">
+<li><a href="#_commons_config">2.1. Commons Config</a></li>
+<li><a href="#_requires">2.2. Requires</a></li>
+<li><a href="#_command_args">2.3. Command Args</a></li>
+<li><a href="#_project_folder">2.4. Project Folder</a></li>
+<li><a href="#_custom_css">2.5. Custom CSS</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>1. Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In each of your presentation projects, you can create a configuration file at its root. This file, written in the YAML format, allows you to set various global options for your presentation, such as Asciidoctor attributes, additional dependencies to use, and more.</p>
+</div>
+<div class="paragraph">
+<p>Yaml is a human-friendly data serialization standard that is commonly used for configuration files. It is easy to read and write, making it a prime candidate for extensive configuration files.</p>
+</div>
+<div class="paragraph">
+<p>In general, a configuration file looks like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">commonsConfig:
+    - attribute=value
+    - anotherAttribute=anotherValue
+    - ...
+requires:
+    - additional-dependency-1
+    - additional-dependency-2
+    - ...
+commandArgs:
+    - arg1
+    - arg2
+    - ...
+projectFolder : /relative/path/to/your/presentation/folder/nav.adoc
+customCSS:
+    repo: gitlab.example.com
+    id: &lt;repository-id&gt;
+    path: path/to/stylesheets
+    dest_folder: ressource</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>We will go through the different sections of a configuration file and explain their purpose.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_configuration_categories"><a class="anchor" href="#_configuration_categories"></a>2. Configuration Categories</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_commons_config"><a class="anchor" href="#_commons_config"></a>2.1. Commons Config</h3>
+<div class="paragraph">
+<p>The <code>commonsConfig</code> section allows you to set global Asciidoctor and Asciidoctor-Revealjs attributes that will be applied to all .adoc files in your presentation project.</p>
+</div>
+<div class="paragraph">
+<p>This removes the need to set those attributes manually in each of the files, or the need to make a general attributes file that you would then have to include in each of your .adoc files.</p>
+</div>
+<div class="paragraph">
+<p>The syntax for setting the attributes is the same as when setting them in an AsciiDoc file, with the exception that you do not need to use colons (<code>:</code>) to denote attributes without values.</p>
+</div>
+<div class="exampleblock">
+<div class="title">Example 1. Example</div>
+<div class="content">
+<div class="paragraph">
+<p>In every AsciiDoc file, you would set the theme attribute like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">:revealjs_theme: sky</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the configuration file, you can simply set it like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">commonsConfig:
+    - revealjs_theme=sky</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>This works for all attributes supported by Asciidoctor and Asciidoctor-Revealjs. To learn more about the available attributes, you can refer to the official documentation of both projects:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://docs.asciidoctor.org/asciidoc/latest/">Asciidoctor Documentation</a></p>
+</li>
+<li>
+<p><a href="https://docs.asciidoctor.org/reveal.js-converter/latest/converter/features/">Asciidoctor-Revealjs Documentation</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_requires"><a class="anchor" href="#_requires"></a>2.2. Requires</h3>
+<div class="paragraph">
+<p>The <code>requires</code> section allows you to specify additional Ruby dependencies (gems) that Platea should install and use when generating your presentation.</p>
+</div>
+<div class="paragraph">
+<p>To make them work with Platea, those dependencies need to either be installed globally on your system, or to be added to the <code>Gemfile</code> located at the root of Platea.</p>
+</div>
+<div class="paragraph">
+<p>To add a dependency to run with Platea, you need to add its name to the <code>requires</code> section of the configuration file.</p>
+</div>
+<div class="exampleblock">
+<div class="title">Example 2. Example</div>
+<div class="content">
+<div class="paragraph">
+<p>In order to use the <code>asciidoctor-diagram</code> gem to generate diagrams in your presentation, you would add the following line to the <code>requires</code> section of your configuration file:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">requires:
+    - asciidoctor-diagram</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>And if the dependency is not installed globally, you would also need to add it to the <code>Gemfile</code> located at the root of Platea. Refer to the <a href="extension.html#short-note-on-additional-dependencies" class="xref page">Extension Documentation</a> for more details on how to do so.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_command_args"><a class="anchor" href="#_command_args"></a>2.3. Command Args</h3>
+<div class="paragraph">
+<p>This section allows you to specify additional command-line arguments that will be passed to Asciidoctor when generating your presentation.</p>
+</div>
+<div class="exampleblock">
+<div class="title">Example 3. Example</div>
+<div class="content">
+<div class="paragraph">
+<p>If you want to enable the <code>safe</code> mode when generating your presentation, you would add the following line to the <code>commandArgs</code> section of your configuration file:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">commandArgs:
+    - --safe</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_project_folder"><a class="anchor" href="#_project_folder"></a>2.4. Project Folder</h3>
+<div class="paragraph">
+<p>The <code>projectFolder</code> section allows you to specify the absolute path to the folder containing your presentation&#8217;s AsciiDoc files. In general we recommend to set this path to a folder containing a navigation file (nav.adoc) that will serve as the entry point to your presentation. This file should contain links to all the other AsciiDoc files in your presentation.</p>
+</div>
+<div class="exampleblock">
+<div class="title">Example 4. Example</div>
+<div class="content">
+<div class="paragraph">
+<p>If your presentation file is located in the folder <code>/modules/ROOT/nav.adoc</code>, you would set the <code>projectFolder</code> section like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">projectFolder : /modules/ROOT/nav.adoc</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_custom_css"><a class="anchor" href="#_custom_css"></a>2.5. Custom CSS</h3>
+<div class="paragraph">
+<p>The <code>customCSS</code> section allows you to specify a Git repository containing custom CSS stylesheets that you want to include in your presentation. This is useful if you want to apply a specific style to your presentation that is not provided by default by Asciidoctor-Revealjs.</p>
+</div>
+<div class="exampleblock">
+<div class="title">Example 5. Example</div>
+<div class="content">
+<div class="paragraph">
+<p>If you have a Git repository hosted on GitLab at <code>gitlab.example.com</code> with the ID <code>&lt;repository-id&gt;</code>, and the stylesheets are located in the folder <code>path/to/stylesheets</code>, you would set the <code>customCSS</code> section like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">customCSS:
+    repo: gitlab.example.com
+    id: &lt;repository-id&gt;
+    path: path/to/stylesheets
+    dest_folder: ressource</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>dest_folder</code> field specifies the destination folder within your presentation where the stylesheets will be copied to. In this example, they will be copied to the <code>ressource</code> folder.</p>
+</div>
+<div class="paragraph">
+<p>To get the ID of a gitlab repository, follow the steps <a href="https://docs.gitlab.com/user/project/working_with_projects/#find-the-project-id">Here</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

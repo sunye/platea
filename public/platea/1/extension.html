@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Extending Platea :: Platea Documentation</title>
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../_/css/site.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">Platea Documentation</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="platea" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="index.html">Platea</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="getting-started.html">Getting Started</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="configuration.html">Configuration</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="extension.html">Extending Platea</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Platea</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="index.html">Platea</a></div>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">Platea</a></li>
+    <li><a href="extension.html">Extending Platea</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Extending Platea</h1>
+<div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_a_short_note_on_additionnal_dependencies">1. A Short Note On Additionnal Dependencies</a></li>
+<li><a href="#_creating_your_own_extensions">2. Creating Your Own Extensions</a>
+<ul class="sectlevel2">
+<li><a href="#_why_extend_platea">2.1. Why Extend Platea?</a></li>
+<li><a href="#_plateas_task_system">2.2. Platea&#8217;s Task System</a></li>
+<li><a href="#_creating_custom_tasks">2.3. Creating Custom Tasks</a></li>
+<li><a href="#_registering_your_custom_tasks">2.4. Registering Your Custom Tasks</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="sect1">
+<h2 id="_a_short_note_on_additionnal_dependencies"><a class="anchor" href="#_a_short_note_on_additionnal_dependencies"></a>1. A Short Note On Additionnal Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Platea is designed to be extensible but still manageable. As such it uses a gemfile to manage its dependencies.
+By default, Platea only depends on two gems:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://rubygems.org/gems/asciidoctor">Asciidoctor</a></p>
+</li>
+<li>
+<p><a href="https://rubygems.org/gems/asciidoctor-revealjs">Asciidoctor-Revealjs</a></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>However, sometimes you may want to have access to additionnal dependencies to get access to more features, such as diagrams generation for example. In order to do so, you need to add your dependencies to the <code>Gemfile</code> located at the root of Platea.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>For example, to add support for diagrams generation, you would add the following line to your <code>Gemfile</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ruby hljs" data-lang="ruby">gem 'asciidoctor-diagram', '~&gt; 3.1'</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="title">Automating Setup</div>
+<div class="paragraph">
+<p>Some dependencies may require to use a specific command to work (Ex: Starting a local server). Using Platea&#8217;s Task System, you may automate the launch of those commands when setting up your project.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+<div class="title">Non Ruby Dependencies</div>
+<div class="paragraph">
+<p>Sometimes additionnal dependencies may not be written in Ruby. For those, we cannot guarantee that they will function correctly with Platea right away. As a general rule of thumb, any dependency that works with Asciidoctor should work with Platea.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_creating_your_own_extensions"><a class="anchor" href="#_creating_your_own_extensions"></a>2. Creating Your Own Extensions</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_why_extend_platea"><a class="anchor" href="#_why_extend_platea"></a>2.1. Why Extend Platea?</h3>
+<div class="paragraph">
+<p>At its core, Platea is a presentation generator based on Asciidoctor and Asciidoctor-Revealjs. However, it is designed to be extensible and does not limit you to only using the features provided out of the box. It generates sites using a series of tasks, but you may want to compile your presentations differently, or even in another format such as PDF. This is what Platea&#8217;s task system is for.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_plateas_task_system"><a class="anchor" href="#_plateas_task_system"></a>2.2. Platea&#8217;s Task System</h3>
+<div class="paragraph">
+<p>Platea comes with a Task System that allows you to create your own custom tasks to automate repetitive actions or a sequence of actions.</p>
+</div>
+<div class="paragraph">
+<p>These tasks are Ruby classes that inherit from a specific base module called 'Task'. This base module&#8217;s interface provides a single method called <code>run</code>, which is where you will implement the logic of your task.
+That method will be called whenever the task is executed. It receives a single argument, which is an array of objects representing the arguments passed to the task when it is executed.</p>
+</div>
+<div class="exampleblock">
+<div class="title">Example 1. Task Module Interface</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ruby hljs" data-lang="ruby">module Task
+  ##
+  # Executes the task with the given arguments
+  ##
+  def execute(args = [])
+  end
+end</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Thus, any class implementing that interface can be used as a task in Platea.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_creating_custom_tasks"><a class="anchor" href="#_creating_custom_tasks"></a>2.3. Creating Custom Tasks</h3>
+<div class="paragraph">
+<p>As said before, a custom task is a Ruby class that implements the Task module interface. To create your own custom task, you need to create a new Ruby file in the directory of your choice (preferably in a dedicated folder such as <code>usertasks</code>). Then you need to define your class and implement the <code>run</code> method.</p>
+</div>
+<div class="exampleblock">
+<div class="title">Example 2. Simple Custom Task</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ruby hljs" data-lang="ruby">class MyCustomTask
+  include Task
+  def execute(args = [])
+    puts "My custom task is running!"
+  end
+end</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="title">Imports</div>
+<div class="paragraph">
+<p>Don&#8217;t forget to import the necessary modules at the top of your file. This usually includes the Task module itself, as well as any other modules you may need for your task&#8217;s logic. This is valid for any Ruby file in Platea.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>As a rule of thumb, any task should be doing one thing and not depend on the data from other tasks. This will ensure that your tasks are reusable and can be executed independently.</p>
+</div>
+<div class="paragraph">
+<p>For example, Platea comes with a built-in task that reads the Yaml configuration file and executes asciidoctor accordingly. That task does not depend on any other task to function, and can be executed on its own.</p>
+</div>
+<div class="paragraph">
+<p>If your task requires additionnal data to function, you can pass those as arguments when executing the task. Those arguments will be passed to the <code>run</code> method as an array. This is the way you would pass configuration options, paths, or any other information your task needs.</p>
+</div>
+<div class="exampleblock">
+<div class="title">Example 3. Argumented Custom Task</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ruby hljs" data-lang="ruby">class ArgumentedTask
+  include Task
+    def execute(args = [])
+        puts "Months of the year: #{args.join(', ')}"
+    end
+end
+
+task = ArgumentedTask.new
+task.execute(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'])
+# Output should list all the months of the year</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_registering_your_custom_tasks"><a class="anchor" href="#_registering_your_custom_tasks"></a>2.4. Registering Your Custom Tasks</h3>
+<div class="paragraph">
+<p>After creating your custom task, you need to declare them in the main executable file <code>platea.rb</code> and add them to the task manager. This will allow Platea to organize and execute every task one after the other, as well as a providing an easier way to pass arguments to each task.</p>
+</div>
+<div class="exampleblock">
+<div class="title">Example 4. Simple Task Registration</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ruby hljs" data-lang="ruby">taskManager = TaskManagerImpl.new # Initialize the Task Manager
+parsingTask = MyCustomTask.new #Initialize your custom task
+taskManager.queueTask(parsingTask, ["arg1, arg2"]) # Queue the task with its arguments
+taskManager.run() # Run all queued tasks</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="title">Task Organization</div>
+<div class="paragraph">
+<p>The order of your task in the queue depends on the order you added them to the task manager. Make sure to add them in the correct order if one task needs to be executed before another. They will be executed in a FIFO (First In First Out) manner sequentially.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>
