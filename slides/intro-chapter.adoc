@@ -1,4 +1,7 @@
+[.impact]
 == 1. Introduction
+
+[.impact]
 == 1.1. Contexte
 === 1.1.1. Asciidoctor
 - Convertis Asciidoc en HTML
