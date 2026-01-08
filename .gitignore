@@ -13,3 +13,8 @@
 /docs-site/build/
 /build/
 /srcAddoc/
+
+
+**/build/
+**/public/
+.gitlab-ci-local/
