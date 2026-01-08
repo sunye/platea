@@ -1,3 +1,5 @@
+[.impact]
+
 == 2. Travail effectué
 
 include::travail-part1.adoc[]
