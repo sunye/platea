@@ -8,7 +8,9 @@ require 'pathname'
 
 class RevealJsFetcher
   include Task
-  def get_reveals_js(ressource_target, version = '4.5.0',folder_out_cache = ["plugin","dist"])
+  def get_reveals_js(ressource_target, version = '4.5.0')
+    folder_into_revealjs = ["dist","plugin"]
+    other_folder = ["css","js"]
     cach_dir = "build/.cache/"
     reveal_js_dir = ressource_target + "/reveal.js"
       git_url = "https://github.com/hakimel/reveal.js.git"
@@ -19,11 +21,20 @@ class RevealJsFetcher
     puts("copy of folder in #{ressource_target}/reveal.js")
     FileUtils.mkdir_p(ressource_target+"/reveal.js")
 
-    folder_out_cache.each { |folder|
+    folder_into_revealjs.each { |folder|
       FileUtils.mkdir_p(ressource_target+"/reveal.js/#{folder}")
       puts("copy of "+folder+" ...")
       source_dir = File.join(cach_dir + "/reveal.js", folder)
       dest_dir = File.join(ressource_target,"reveal.js/#{folder}")
+      FileUtils.cp_r(Dir.glob("#{source_dir}/."), dest_dir)
+
+    }
+
+    other_folder.each { |folder|
+      FileUtils.mkdir_p(ressource_target+"/#{folder}")
+      puts("copy of "+folder+" ...")
+      source_dir = File.join(cach_dir + "/reveal.js", folder)
+      dest_dir = File.join(ressource_target,"#{folder}")
       FileUtils.cp_r(Dir.glob("#{source_dir}/."), dest_dir)
 
     }
@@ -39,7 +50,7 @@ class RevealJsFetcher
 
     puts("copy of folder in #{ressource_target}/reveal.js")
 
-    folder_out_cache.each { |folder|
+    folder_into_revealjs.each { |folder|
       FileUtils.mkdir_p(ressource_target+"/reveal.js/#{folder}")
       puts("copy of "+folder+" ...")
       source_dir = File.join(cach_dir + "/reveal.js", folder)
@@ -47,6 +58,15 @@ class RevealJsFetcher
       FileUtils.cp_r(Dir.glob("#{source_dir}/."), dest_dir)
 
     }
+    other_folder.each { |folder|
+      FileUtils.mkdir_p(ressource_target+"/#{folder}")
+      puts("copy of "+folder+" ...")
+      source_dir = File.join(cach_dir + "/reveal.js", folder)
+      dest_dir = File.join(ressource_target,"#{folder}")
+      FileUtils.cp_r(Dir.glob("#{source_dir}/."), dest_dir)
+
+    }
+
   end
 
 
@@ -80,6 +100,5 @@ end
 
 
 reveal = RevealJsFetcher.new
-#reveal.execute(["build/site"])
+reveal.execute(["build/site"])
 # reveal.execute(["ressource","4.5.0"])
-# reveal.execute(["ressource","4.5.0",["plugin","dist"]])
