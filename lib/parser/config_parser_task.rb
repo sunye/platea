@@ -62,7 +62,7 @@ class ConfigParserTask
       invoker = Asciidoctor::Cli::Invoker.new options
       GC.start
       invoker.invoke!
-      FileUtils.move(Dir["#{args[1]}/**/*.html"], "ressource")
+      FileUtils.move(Dir["#{file["projectFolder"]}/**/*.html"], "ressource")
       exit invoker.code
     end
   end
