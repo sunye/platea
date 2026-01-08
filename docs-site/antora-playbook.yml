@@ -1,5 +1,6 @@
 site:
   title: Platea Documentation
+  start_page: platea::index.adoc
 content:
   sources:
   - url: ..
