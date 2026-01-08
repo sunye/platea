@@ -8,7 +8,7 @@
 * Automatisation de la gestion des ressources
 * Architecture modulaire
 
-=== 3.2 Extentions possibles
+=== 3.2 Extensions possibles
 * Système de tache
 ** Etendre les fonctionnalités du programme
 ** Garde la modularité de l'architecture
