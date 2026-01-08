@@ -160,11 +160,19 @@ You can learn more about how to use the configuration file and all its options i
 Once you have written your content and set up your configuration file, you can generate your presentation using Platea's command-line interface. To do so navigate to the root of Platea and run the following command:
 
 ```bash
-ruby platea.rb /absolute/path/to/your/presentation/folder/config.yaml
+ruby <path-to-main.rb> <config-file-path> <path-to-ressources>
 ```
+
+* `<path-to-main.rb>`: The path to Platea's main Ruby file, usually located at the root of the cloned repository (e.g., `./main.rb`). Can be called from outside Platea's folder.
+* `<config-file-path>`: The path to your configuration file  (e.g., `./config.yaml`).
+* `<path-to-ressources>`: **Optional** The path to your own JS and CSS ressources, they will be used to override the default ones provided by revealjs.
 
 This command will start Platea, which will read your configuration file, process your AsciiDoc files, and generate the presentation as HTML files ready to include RevealJs. Platea will then fetch the latest version of RevealJs and copy it to the output folder along with your generated HTML files. Finally, it will fetch and apply any custom stylesheets specified in the configuration file.
 
+[NOTE]
+====
+By default, Platea generates the presentation in a `ressources` folder located at the same level as the folder you run the command from. If you launch Platea from its root folder, the `ressources` folder will be created at the root of Platea. If you launch it from another folder, the `ressources` folder will be created there instead.
+====
 == Next Steps
 
 Now that you have seen how to write and generate a presentation with Platea, you can explore more advanced features such as writing custom tasks to xref:extension.adoc[Extend Platea's functionnalities].
