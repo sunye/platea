@@ -5,7 +5,7 @@ pages:
   interruptible: true
   script:
    - apk add --no-cache rsync 
-   - cd docs-site && antora --redirect-facility=gitlab antora-playbook.yml && cd ..
+   - cd docs-site && antora antora-playbook.yml && cd ..
    - mkdir -p public
    - rsync -r docs-site/build/site/ public
   artifacts:
