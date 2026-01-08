@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "antora": "3.1.14"
+  },
+  "scripts": {
+    "build": "npx antora antora-playbook.yml",
+    "watch": "npx antora --watch antora-playbook.yml"
+  }
+}

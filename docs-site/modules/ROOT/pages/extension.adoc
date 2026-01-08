@@ -1,0 +1,132 @@
+= Extending Platea
+
+:navtitle: Extending Platea
+:description: A guide to extending Platea with your own logic using Ruby
+
+:toc: left
+:sectnums:
+
+== A Short Note On Additionnal Dependencies
+
+Platea is designed to be extensible but still manageable. As such it uses a gemfile to manage its dependencies.
+By default, Platea only depends on two gems:
+
+* https://rubygems.org/gems/asciidoctor[Asciidoctor]
+* https://rubygems.org/gems/asciidoctor-revealjs[Asciidoctor-Revealjs]
+
+However, sometimes you may want to have access to additionnal dependencies to get access to more features, such as diagrams generation for example. In order to do so, you need to add your dependencies to the `Gemfile` located at the root of Platea.
+
+====
+
+For example, to add support for diagrams generation, you would add the following line to your `Gemfile`:
+
+```ruby
+gem 'asciidoctor-diagram', '~> 3.1'
+```
+
+====
+
+[TIP]
+.Automating Setup
+====
+Some dependencies may require to use a specific command to work (Ex: Starting a local server). Using Platea's Task System, you may automate the launch of those commands when setting up your project.
+====
+
+[CAUTION]
+.Non Ruby Dependencies
+====
+Sometimes additionnal dependencies may not be written in Ruby. For those, we cannot guarantee that they will function correctly with Platea right away. As a general rule of thumb, any dependency that works with Asciidoctor should work with Platea.
+====
+
+== Creating Your Own Extensions
+
+=== Why Extend Platea?
+
+At its core, Platea is a presentation generator based on Asciidoctor and Asciidoctor-Revealjs. However, it is designed to be extensible and does not limit you to only using the features provided out of the box. It generates sites using a series of tasks, but you may want to compile your presentations differently, or even in another format such as PDF. This is what Platea's task system is for.
+
+=== Platea's Task System
+
+Platea comes with a Task System that allows you to create your own custom tasks to automate repetitive actions or a sequence of actions.
+
+These tasks are Ruby classes that inherit from a specific base module called 'Task'. This base module's interface provides a single method called `run`, which is where you will implement the logic of your task.
+That method will be called whenever the task is executed. It receives a single argument, which is an array of objects representing the arguments passed to the task when it is executed.
+
+.Task Module Interface
+====
+```ruby
+module Task
+  ##
+  # Executes the task with the given arguments
+  ##
+  def execute(args = [])
+  end
+end
+```
+====
+
+Thus, any class implementing that interface can be used as a task in Platea.
+
+=== Creating Custom Tasks
+
+As said before, a custom task is a Ruby class that implements the Task module interface. To create your own custom task, you need to create a new Ruby file in the directory of your choice (preferably in a dedicated folder such as `usertasks`). Then you need to define your class and implement the `run` method.
+
+.Simple Custom Task
+====
+```ruby
+class MyCustomTask
+  include Task
+  def execute(args = [])
+    puts "My custom task is running!"
+  end
+end
+```
+====
+
+[TIP]
+.Imports
+====
+Don't forget to import the necessary modules at the top of your file. This usually includes the Task module itself, as well as any other modules you may need for your task's logic. This is valid for any Ruby file in Platea.
+====
+
+As a rule of thumb, any task should be doing one thing and not depend on the data from other tasks. This will ensure that your tasks are reusable and can be executed independently. 
+
+For example, Platea comes with a built-in task that reads the Yaml configuration file and executes asciidoctor accordingly. That task does not depend on any other task to function, and can be executed on its own.
+
+If your task requires additionnal data to function, you can pass those as arguments when executing the task. Those arguments will be passed to the `run` method as an array. This is the way you would pass configuration options, paths, or any other information your task needs.
+
+.Argumented Custom Task
+====
+```ruby
+class ArgumentedTask
+  include Task
+    def execute(args = [])
+        puts "Months of the year: #{args.join(', ')}"
+    end
+end
+
+task = ArgumentedTask.new
+task.execute(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'])
+# Output should list all the months of the year
+```
+====
+
+=== Registering Your Custom Tasks
+
+After creating your custom task, you need to declare them in the main executable file `platea.rb` and add them to the task manager. This will allow Platea to organize and execute every task one after the other, as well as a providing an easier way to pass arguments to each task.
+
+.Simple Task Registration
+====
+```ruby
+
+taskManager = TaskManagerImpl.new # Initialize the Task Manager
+parsingTask = MyCustomTask.new #Initialize your custom task
+taskManager.queueTask(parsingTask, ["arg1, arg2"]) # Queue the task with its arguments
+taskManager.run() # Run all queued tasks
+```
+====
+
+[NOTE]
+.Task Organization
+====
+The order of your task in the queue depends on the order you added them to the task manager. Make sure to add them in the correct order if one task needs to be executed before another. They will be executed in a FIFO (First In First Out) manner sequentially.
+====

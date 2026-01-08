@@ -1,0 +1,20 @@
+= Platea Software Documentation
+
+:navtitle: Introduction
+:description: A description of Platea, what it does, and why it works that way
+
+== Welcome to Platea
+
+Platea is a site generator designed for creating revealJS presentations, from content composed in AsciiDoc® and processed with https://asciidoctor.org/[Asciidoctor], https://github.com/asciidoctor/asciidoctor-reveal.js/[Asciidoctor-reveal.js] and https://revealjs.com/[RevealJs].
+
+It provides a simpler way to create and manage presentations written in AsciiDoc, by providing a configuration file using YAML syntax, allowing users to define global settings for their presentations, such as themes, page layouts, and more. It also automates the inclusion of RevealJs to the generated presentations and offers options to add your own stylesheets. To see how the configuration file works in details, check out the xref:configuration.adoc[Using Platea's Configuration file] section.
+
+All valid Asciidoctor-reveal.js presentations are valid Platea presentations, so you can use all the features provided by Asciidoctor-reveal.js while benefiting from the additional features provided by Platea.
+
+This documentation site provides information on how to create presentations using Platea, including installation instructions, usage guidelines, how to use the configuration file, and how to extend Platea with your own logic.
+
+To get started, check out the xref:getting-started.adoc[Getting Started] guide.
+
+== Development
+
+Platea is coded in https://www.ruby-lang.org/en/[Ruby] (*Version 3.2 and up*) to more easily integrate with Asciidoctor and its ecosystem. This also allows the user to extend Platea by writing Ruby code. See more in the xref:extension.adoc[Extending Platea] section.
