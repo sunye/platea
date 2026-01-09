@@ -19,6 +19,7 @@
 ** Organisation du code
 ** Clarté du code
 * Compatibilité entre les différents **OS**
+* Création d'un dockerfile pour faciliter la gestion de ruby
 
 == 3.4 Evolutions
 * Récupération de nouveau types de ressources
