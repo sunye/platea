@@ -7,50 +7,56 @@ include::motivation.adoc[]
 include::asciidoc-pre.adoc[]
 
 [.columns.is-vcentered]
-=== 1.1.2. Asciidoctor
+=== 1.3.2. Asciidoctor
 
 [.column]
-- Convertis Asciidoc en HTML
-- open-source
-- écrit en Ruby
-- vaste écosystème
+* Convertit Asciidoc en HTML, PDF, DocBook, ...
+* Open-source
+* Ecrit principalement en Ruby
+** Autres implémentations et bindings disponibles (Java, Javascript, ...)
+* Vaste écosystème
 
 [.column]
 image::adoc-to-html.png[align=center,width=700px,pdfwidth=200]
 
 [.columns.is-vcentered]
-=== 1.1.3. AsciidoctorRevealjs
+=== 1.3.3. AsciidoctorRevealjs
 
 [.column]
-* Convertis HTML en présentation RevealJS
+* Convertit HTML en présentation RevealJS
+
 * RevealJS
-** présentations interactives
-** framework HTML
-** open-source
-** compatibilité accrue
+** Présentations interactives
+** Framework web
+** Open-source
+** Compatibilité accrue
 
 [.column]
 image::html-to-reveal.png[align=center,width=700px,pdfwidth=200]
 
-== 1.2. Problèmes
+== 1.4. Problèmes
 .Processus long et redondant composé de :
-- un commons.adoc
-- les diapositives au format Asciidoc
-- un Makefile
-- le css
+* Un ensemble de **variables de configuration**
+** Doivent être intégrées **dans chaque fichier** de la présentation
+* Des diapositives au format **Asciidoc**
+* Un **Makefile** contenant l'ensemble des commandes à exécuter
+* Un fichier de style **css**
 
-=== 1.2.1 Objectif
-- automatiser
-- rendre plus flexible
+=== 1.4.1 Objectifs
+* Automatiser le processus
+* Rendre le processus flexible
+* Garder un historique des versions
+** Traiter les slides comme du code
+* Simplifier la génération des slides
 
-== 1.3. Contributions
+== 1.5. Contributions
 .Platea
-* écrit en Ruby
-* traitement successif
+* Ecrit en Ruby
+* Traitement successif
 ** Asciidoctor
 ** AsciidoctorRevealJS
 ** RevealJS
-* génère une présentation RevealJS à partir d'Asciidocs
-* fichier de configuration YAML
-* choix de la version RevealJS
-* choix du CSS
+* Génère une présentation RevealJS à partir de fichiers Asciidoc
+* Fichier de configuration YAML
+* Choix de la version RevealJS
+* Choix du CSS

@@ -1,12 +1,12 @@
-== 2.0. Objectifs
+== 2.1. Objectifs
 * Quatre tâches principales
-** Fichier de configuration pour paramétrer Asciidoctor-Reveal.js
-** Génération de présentations via Asciidoctor-Reveal.js
+** Gérer le fichier de configuration pour paramétrer Asciidoctor-Reveal.js
+** Génération des présentations via Asciidoctor-Reveal.js
 ** Récupération de RevealJs et manipulation des ressources
 ** Récupération des ressources distantes (images, css, ...)
 
 [.columns.is-vcentered]
-== 2.1. Mise en place du projet — Architecture et raisonnement
+== 2.2. Mise en place du projet — Architecture et raisonnement
 
 [.column.is-half]
 image::ruby.svg[align=center,width=400px,pdfwidth=200]
@@ -14,7 +14,7 @@ image::ruby.svg[align=center,width=400px,pdfwidth=200]
 [.column.is-half]
 image::uml.png[align=center,width=600px,pdfwidth=200]
 
-=== 2.1.1. Choix des technologies
+=== 2.2.1. Choix des technologies
 
 * Langage de programmation : **Ruby**
 ** Simple d'utilisation
@@ -22,7 +22,7 @@ image::uml.png[align=center,width=600px,pdfwidth=200]
 ** Facilite l'intégration avec **Asciidoctor** et **Asciidoctor-Reveal.js**
 ** Gestion simple des dépendances avec **Gemfile** et **Bundler**
 
-=== 2.1.2. Architecture générale du projet
+=== 2.2.2. Architecture générale du projet
 
 * Séparation en 4 modules
 ** Module **app** : Application finale
@@ -30,18 +30,18 @@ image::uml.png[align=center,width=600px,pdfwidth=200]
 ** Module **parser** : Configuration et appels Asciidoctor
 ** Module **fetcher** : Récupération des ressources distantes
 
-== 2.1.2. Architecture générale du projet
+=== 2.2.2. Architecture générale du projet
 
 image::archi.png[align=center,width=600px,pdfwidth=200]
 
-== 2.2. Moteur de tâches
+== 2.3. Moteur de tâches
 
 * Besoin d'automatiser certaines **actions répétitives**
 * **Actions non dépendantes** les unes des autres
 * Implémentation des actions sous forme de **tâches simples**.
 
 [.columns.is-vcentered]
-=== 2.2.1. Anatomie d'une tâche
+=== 2.3.1. Anatomie d'une tâche
 
 [.column]
 --
@@ -52,15 +52,16 @@ image::archi.png[align=center,width=600px,pdfwidth=200]
 
 .Tâche minimale
 [.column]
-```ruby
+[source, ruby]
+----
 class MyTask
     include TaskInterface
     def run(args = [])
         # Code de la tâche
     end
 end
-```
-=== 2.2.2. Gestion des tâches
+----
+=== 2.3.2. Gestion des tâches
 
 * Création d'un **gestionnaire de tâches**
 ** Enregistre les tâches disponibles
