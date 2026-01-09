@@ -9,11 +9,37 @@
 
 *Contrainte* : utiliser uniquement l’API *Ruby* afin d’assurer la compatibilité sur les différents *OS*.
 
+[.columns.is-vcentered]
 === 2.4.2 Fichier de configuration : _config.yaml_
+
+[.column.is-half]
 * Fichier d’entrée de *Platea*
 * Contient l’ensemble des informations nécessaires au bon fonctionnement du logiciel
 * Fournit les arguments de *Reveal.js*
 * Contient les informations auparavant présentes dans le fichier `common.adoc`
+
+[.column.is-half]
+
+.Exemple d'un fichier de config
+[source, yaml]
+----
+commonsConfig:
+  - revealjs_center=false
+  - revealjs_display=flex
+  - revealjs_transition=none
+  - revealjs_slideNumber=c/t
+  - revealjs_theme=black
+requires:
+  - asciidoctor-diagram
+commandArgs:
+  - -v
+projectFolder : src
+customCSS:
+  repo: gitlab.univ-nantes.fr
+  id: 21319
+  path: src/css
+  dest_folder: ressource
+----
 
 === 2.4.3 Récupération du fichier de configuration et utilisation de l’API
 * Le fichier de configuration est parsé et transformé en tableau d’arguments pour *Asciidoctor*
@@ -38,6 +64,7 @@
 *But* : récupérer un dossier CSS depuis un dépôt GitLab.
 
 *Solution* :
+
 * Utilisation de l’API GitLab afin de télécharger le dossier souhaité
 * Utilisation des bibliothèques de gestion de fichiers et de dossiers pour manipuler le dossier téléchargé
 
